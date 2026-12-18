@@ -1,0 +1,12 @@
+# GRID hackathon data: licensed to entrants only, never redistributed here.
+stl-hackathon-2026-grid-starter/
+*.zst
+*.jsonl
+*.parquet
+*.sqlite
+*.duckdb
+data/_tmp/
+
+# local
+__pycache__/
+.DS_Store
