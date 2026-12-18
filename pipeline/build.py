@@ -9,7 +9,7 @@ import csv, json, os, pathlib, collections, datetime
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = pathlib.Path(os.environ.get("STL_DATA_DIR", str(pathlib.Path.home() / "stl" / "stl-hackathon-2026-grid-starter")))
 TMP = ROOT / "data" / "_tmp"
-OUT = ROOT / "web" / "data" / "aggregates.json"
+OUT = ROOT / "docs" / "data" / "aggregates.json"
 STANDARD = ["ban"] * 6 + ["pick"] * 6 + ["ban"] * 4 + ["pick"] * 4
 
 

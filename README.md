@@ -24,7 +24,7 @@ DraftLab answers both in one screen, and shows the sample size behind every numb
 - Fearless pool: champions picked in earlier games are locked for the rest of the series, badged with the game they were played in.
 - Ban plan for the exact game number you are drafting, computed from the selected opponent, clickable straight onto the board.
 - Role tags you can cycle on each pick, undo, series score, Bo1/Bo3/Bo5, print-ready draft sheet.
-- Works offline: it needs only `web/data/*.json`.
+- Works offline: it needs only `docs/data/*.json`.
 
 **Opponent scouting**
 - Ban plan per game number with picks, pick rate, win rate and sample size.
@@ -53,7 +53,7 @@ Two checks the pipeline prints on every build:
 - **Draft order:** 1,679 of 1,697 games match the standard 20-action order exactly. The other 18 are feeds missing a single action; they are still counted for picks and bans.
 - **Fearless:** across 728 series, **zero** had a champion picked twice. The dataset is fearless draft, which is why the board locks picks rather than bans.
 
-The raw data is licensed to entrants for the hackathon and **may not be redistributed**, so this repository contains only aggregate counts and rates (`web/data/aggregates.json`). The pipeline reads the GRID clone from `STL_DATA_DIR` and never writes raw events.
+The raw data is licensed to entrants for the hackathon and **may not be redistributed**, so this repository contains only aggregate counts and rates (`docs/data/aggregates.json`). The pipeline reads the GRID clone from `STL_DATA_DIR` and never writes raw events.
 
 ## Run it
 
@@ -68,7 +68,7 @@ STL_DATA_DIR=../stl-hackathon-2026-grid-starter python3 pipeline/ingest.py
 python3 pipeline/build.py
 
 # 3. the app (no build step, no dependencies)
-python3 -m http.server -d web 8080
+python3 -m http.server -d docs 8080
 ```
 
 `pipeline/ingest.py` streams every LoL series feed and extracts each `team-picked-character` / `team-banned-character` event with its draft slot. `pipeline/build.py` joins those to the per-game table (patch, game number, sides, winner) and writes the two scopes the app uses: the 2026 season (patches 16.x, 444 games) and all of 2025-26.
@@ -81,9 +81,9 @@ Win rates are shrunk toward 50% with a 2.5-win prior so a two-game sample cannot
 
 ```
 pipeline/ingest.py    GRID feeds -> draft actions (streaming, no raw data written)
-pipeline/build.py     draft actions + meta -> web/data/aggregates.json
-web/                  static app: index.html, styles.css, js/{core,scout,app}.js
-web/data/             aggregates.json, champions.json, champion icons (Data Dragon)
+pipeline/build.py     draft actions + meta -> docs/data/aggregates.json
+docs/                 static app: index.html, styles.css, js/{core,scout,app}.js
+docs/data/             aggregates.json, champions.json, champion icons (Data Dragon)
 tests/smoke.py        end-to-end check: a full 20-action draft, Fearless lock, all views
 ```
 

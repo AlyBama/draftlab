@@ -1,7 +1,7 @@
 import subprocess, time, sys
 from playwright.sync_api import sync_playwright
 
-SRV = subprocess.Popen(["python3","-m","http.server","-d","web","8099"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+SRV = subprocess.Popen(["python3","-m","http.server","-d","docs","8099"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(1.2)
 try:
     with sync_playwright() as p:
