@@ -12,7 +12,13 @@ if "--out" in sys.argv:
     OUT = sys.argv[sys.argv.index("--out") + 1]
 
 frames = []
+marks = []
 t0 = time.time()
+
+
+def mark(label):
+    marks.append((round(time.time() - t0, 2), label))
+
 
 
 def main():
@@ -58,33 +64,63 @@ def slow(pg, ms=250):
 
 
 def script(pg):
-    # Game 1 bans and picks, driven the way a coach would
+    """Paced, with marks so captions can be timed to what is actually on screen."""
     picks = ["Rumble", "Skarner", "Poppy", "Kalista", "Galio", "Ashe",
              "Xayah", "Rakan", "Varus", "Elise", "Yone", "Nidalee",
              "Zeri", "Corki", "Braum", "Vi", "Jinx", "Azir", "Rell", "Sejuani"]
     if SHORT:
         picks = picks[:4]
-    for name in picks:
-        pg.click(f'#pool [data-champ="{name}"]')
-        slow(pg, 420)
+    mark("start")
+    slow(pg, 3500)
+    pg.hover('[data-plan]')
+    mark("hover")
+    slow(pg, 3200)
+    pg.evaluate("window.scrollTo({top:300})")
+    mark("pool_scroll")
+    slow(pg, 3000)
     pg.evaluate("window.scrollTo({top:0})")
-    slow(pg, 1200)
+    slow(pg, 1000)
+    mark("picks_start")
+    for i, name in enumerate(picks):
+        pg.click(f'#pool [data-champ="{name}"]')
+        slow(pg, 470)
+        if i == 9:
+            pg.evaluate("window.scrollTo({top:0})")
+            mark("picks_mid")
+            slow(pg, 1200)
+    pg.evaluate("window.scrollTo({top:0})")
+    mark("board")
+    slow(pg, 3600)
     if SHORT:
         return
     pg.click('[data-win="us"]')
-    slow(pg, 2200)
-    pg.click('#tabs button[data-view="scout"]')
-    slow(pg, 2600)
+    slow(pg, 1000)
+    mark("g2")
     pg.evaluate("window.scrollTo({top:520})")
-    slow(pg, 2600)
-    pg.evaluate("window.scrollTo({top:1050})")
-    slow(pg, 2600)
+    slow(pg, 3000)
+    mark("g2_pool")
+    pg.evaluate("window.scrollTo({top:0})")
+    slow(pg, 1200)
+    pg.click('#tabs button[data-view="scout"]')
+    mark("scout")
+    slow(pg, 4500)
+    pg.evaluate("window.scrollTo({top:560})")
+    mark("scout_table")
+    slow(pg, 4500)
+    pg.evaluate("window.scrollTo({top:1080})")
+    mark("banworth")
+    slow(pg, 5000)
     pg.click('#tabs button[data-view="self"]')
-    slow(pg, 2400)
+    mark("self")
+    slow(pg, 5000)
     pg.click('#tabs button[data-view="method"]')
-    slow(pg, 2400)
+    mark("method")
+    slow(pg, 4000)
+    pg.evaluate("window.scrollTo({top:420})")
+    slow(pg, 3000)
     pg.evaluate("window.scrollTo({top:0})")
     slow(pg, 800)
+    mark("end")
 
 
 def mux():
@@ -92,6 +128,9 @@ def mux():
         print("no frames captured"); return
     total = frames[-1][0]
     print(f"{len(frames)} frames over {total:.1f}s")
+    with open("/tmp/dl-frames/marks.json", "w") as fh:
+        json.dump(marks, fh)
+    print("marks:", marks)
     listfile = "/tmp/dl-frames/list.txt"
     with open(listfile, "w") as fh:
         for i, (ts, path) in enumerate(frames):
