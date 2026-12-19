@@ -75,7 +75,7 @@
     const gamesLate = ['3','4','5'].reduce((s,gn)=> s + (((team.gn[gn]||{}).games)||0), 0);
     return Object.keys(late).map(name=>({
       name:name, n:late[name], games:gamesLate, rate: gamesLate ? late[name]/gamesLate : 0,
-      earlyShare: (early[name]||0) ? (early[name]/late[name]) : 0
+      early: early[name]||0
     })).sort((a,b)=> b.n - a.n).slice(0,limit);
   };
 

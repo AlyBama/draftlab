@@ -335,7 +335,7 @@
           '<p class="hint" style="margin-top:-4px">Champions they still pick once the Fearless pool has eaten their first choices.</p>' +
           '<table><tbody>'+fb.filter(f=>f.n>=2).map(f=>'<tr><td><div class="row" style="gap:8px"><img src="'+img(f.name)+'" style="width:24px;height:24px;border-radius:5px;object-fit:cover">'+esc(f.name)+'</div></td>' +
             '<td class="num mono">'+f.n+' late picks</td>' +
-            '<td class="num mono hint">'+(f.earlyShare?Math.round((1-f.earlyShare)*100)+'% only late':'mostly late')+'</td></tr>').join('')+'</tbody></table></div>' +
+            '<td class="num mono hint">'+f.n+' late · '+f.early+' early</td></tr>').join('')+'</tbody></table></div>' +
         '<div class="card"><h3>Draft context · league</h3><table><tbody>' +
           '<tr><td>Blue side win rate</td><td class="num mono">'+pct(lg.blueWR)+' <span class="hint">n='+lg.blueG+'</span></td></tr>' +
           '<tr><td>Red side win rate</td><td class="num mono">'+pct(lg.redWR)+' <span class="hint">n='+lg.redG+'</span></td></tr>' +
@@ -379,7 +379,7 @@
           '<div class="warnbox">Bans repeat across a series in this data; picks do not. That is the coaching problem the board is built around.</div></div>' +
       '</div>' +
       '<div class="card" style="margin-top:14px"><h3>Running it yourself</h3><p>Clone the GRID starter repo next to the project, then:</p>' +
-      '<pre class="mono" style="background:#0a0e13;border:1px solid #243243;border-radius:8px;padding:12px;overflow:auto">pip install zstandard\nSTL_DATA_DIR=../stl-hackathon-2026-grid-starter python3 pipeline/ingest.py\npython3 pipeline/build.py\npython3 -m http.server -d web 8080</pre>' +
+      '<pre class="mono" style="background:#0a0e13;border:1px solid #243243;border-radius:8px;padding:12px;overflow:auto">pip install zstandard\nSTL_DATA_DIR=../stl-hackathon-2026-grid-starter python3 pipeline/ingest.py\npython3 pipeline/build.py\npython3 -m http.server -d docs 8080</pre>' +
       '<p class="hint">The board itself needs no pipeline: it runs from <span class="mono">data/aggregates.json</span> plus the champion list, so it also works at a booth with no connection.</p></div>' +
       '<div class="footer"><span>DraftLab · Cloud9 × JetBrains Sky\u2019s The Limit Hackathon 2026 · Category 2 (League of Legends)</span>' +
       '<span>DraftLab isn\u2019t endorsed by Riot Games and doesn\u2019t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</span></div>';
